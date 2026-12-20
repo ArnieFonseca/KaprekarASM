@@ -13,6 +13,7 @@ TARGET  = app
 # Source and object files
 SRC     = $(TARGET).asm
 INC     = $(TARGET).impl.asm
+MCR     = $(TARGET).macro.asm
 OBJ     = $(TARGET).o
 
 # Default build target
@@ -23,7 +24,7 @@ $(TARGET): $(OBJ)
 	$(LD) $(LDFLAGS) -o $@ $^
 
 # Rule to assemble the source file
-$(OBJ): $(SRC) $(INC)
+$(OBJ): $(SRC) $(INC) $(MCR)
 	$(ASM) $(ASMFLAGS) -o $@ $<
 
 # Clean up build files
@@ -33,3 +34,6 @@ clean:
 # Run the program
 run: $(TARGET)
 	./$(TARGET)
+
+debug: $(TARGET)
+	gdb ./$(TARGET) --silent --tui
